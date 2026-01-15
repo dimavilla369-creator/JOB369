@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job369 - Ofertas y Demandas de Trabajo</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-yellow: #FFD700;
+            --dark-yellow: #FFC000;
+            --light-yellow: #FFF9C4;
+            --pure-white: #FFFFFF;
+            --dark-text: #333333;
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-yellow);
+        }
+        
+        .bg-dark-yellow {
+            background-color: var(--dark-yellow);
+        }
+        
+        .bg-light-yellow {
+            background-color: var(--light-yellow);
+        }
+        
+        .text-primary {
+            color: var(--primary-yellow);
+        }
+        
+        .search-card {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .search-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-yellow);
+        }
+        
+        .feature-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .video-card {
+            transition: all 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .language-selector {
+            cursor: pointer;
+        }
+        
+        .language-selector:focus {
+            outline: none;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-yellow);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--light-yellow), var(--pure-white));
+        }
+        
+        .job-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .job-card:hover {
+            border-color: var(--primary-yellow);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .resource-card {
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-primary shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-briefcase text-2xl text-dark-text"></i>
+                    <h1 class="text-2xl font-bold text-dark-text">Job369</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="nav-link font-semibold text-dark-text hover:text-white">Inicio</a>
+                    <a href="#ofertas" class="nav-link font-semibold text-dark-text hover:text-white">Ofertas</a>
+                    <a href="#demandas" class="nav-link font-semibold text-dark-text hover:text-white">Demandas</a>
+                    <a href="#recursos" class="nav-link font-semibold text-dark-text hover:text-white">Recursos</a>
+                    <a href="#formacion" class="nav-link font-semibold text-dark-text hover:text-white">Formación</a>
+                    <a href="#contacto" class="nav-link font-semibold text-dark-text hover:text-white">Contacto</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <select class="language-selector bg-white text-dark-text px-3 py-1 rounded-md border border-gray-300 focus:ring-2 focus:ring-primary focus:outline-none">
+                        <option>Español</option>
+                        <option>English</option>
+                        <option>Français</option>
+                        <option>Deutsch</option>
+                    </select>
+                    
+                    <button class="bg-dark-yellow text-dark-text px-4 py-2 rounded-md font-semibold hover:bg-opacity-90 transition">
+                        <i class="fas fa-user mr-2"></i>Iniciar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-dark-text mb-6">
+                Conectamos talento con oportunidades
+            </h1>
+            <p class="text-xl text-gray-700 mb-10 max-w-3xl mx-auto">
+                La plataforma líder en ofertas y demandas de trabajo con recursos exclusivos para tu desarrollo profesional
+            </p>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6 search-card">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">¿Qué buscas?</label>
+                        <input type="text" placeholder="Cargo, empresa, palabra clave..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación</label>
+                        <input type="text" placeholder="Ciudad, región..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="flex items-end">
+                        <button class="w-full bg-primary text-dark-text py-3 px-6 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                            <i class="fas fa-search mr-2"></i>Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark-text mb-12">Características Exclusivas</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="feature-card bg-light-yellow p-6 rounded-lg">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-text mb-2">Ofertas Profesionales</h3>
+                    <p class="text-gray-700">Encuentra las mejores ofertas de trabajo adaptadas a tu perfil profesional.</p>
+                </div>
+                
+                <div class="feature-card bg-light-yellow p-6 rounded-lg">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-text mb-2">Demandas de Talento</h3>
+                    <p class="text-gray-700">Publica tus necesidades de contratación y encuentra candidatos ideales.</p>
+                </div>
+                
+                <div class="feature-card bg-light-yellow p-6 rounded-lg">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-text mb-2">Consejos Legales</h3>
+                    <p class="text-gray-700">Videos de abogados con información relevante sobre derecho laboral.</p>
+                </div>
+                
+                <div class="feature-card bg-light-yellow p-6 rounded-lg">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-text mb-2">Formación Continua</h3>
+                    <p class="text-gray-700">Accede a cursos y recursos para mejorar tus habilidades profesionales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Jobs Section -->
+    <section id="ofertas" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark-text mb-12">Últimas Ofertas de Empleo</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="job-card bg-white p-6 rounded-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-dark-text">Desarrollador Full Stack</h3>
+                            <p class="text-gray-600">Tech Solutions Inc.</p>
+                        </div>
+                        <span class="bg-primary text-dark-text px-3 py-1 rounded-full text-sm font-semibold">Remoto</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-4">
+                        <span><i class="fas fa-map-marker-alt mr-1"></i> Madrid</span>
+                        <span><i class="fas fa-euro-sign mr-1"></i> 35.000-45.000 €</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">Buscamos desarrollador con experiencia en React, Node.js y MongoDB...</p>
+                    <button class="w-full bg-primary text-dark-text py-2 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                        Ver Detalles
+                    </button>
+                </div>
+                
+                <div class="job-card bg-white p-6 rounded-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-dark-text">Marketing Digital</h3>
+                            <p class="text-gray-600">Digital Agency</p>
+                        </div>
+                        <span class="bg-primary text-dark-text px-3 py-1 rounded-full text-sm font-semibold">Presencial</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-4">
+                        <span><i class="fas fa-map-marker-alt mr-1"></i> Barcelona</span>
+                        <span><i class="fas fa-euro-sign mr-1"></i> 28.000-35.000 €</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">Especialista en campañas digitales y estrategia de contenido...</p>
+                    <button class="w-full bg-primary text-dark-text py-2 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                        Ver Detalles
+                    </button>
+                </div>
+                
+                <div class="job-card bg-white p-6 rounded-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-dark-text">Project Manager</h3>
+                            <p class="text-gray-600">Innovation Group</p>
+                        </div>
+                        <span class="bg-primary text-dark-text px-3 py-1 rounded-full text-sm font-semibold">Híbrido</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-4">
+                        <span><i class="fas fa-map-marker-alt mr-1"></i> Valencia</span>
+                        <span><i class="fas fa-euro-sign mr-1"></i> 40.000-50.000 €</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">Responsable de gestión de proyectos tecnológicos...</p>
+                    <button class="w-full bg-primary text-dark-text py-2 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                        Ver Detalles
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="recursos" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark-text mb-12">Recursos Laborales</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div class="resource-card bg-light-yellow p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-dark-text mb-3">Tendencias del Mercado Laboral 2026</h3>
+                    <p class="text-gray-700 mb-4">Descubre las últimas tendencias en contratación y habilidades demandadas.</p>
+                    <button class="bg-primary text-dark-text px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                        Leer Más
+                    </button>
+                </div>
+                
+                <div class="resource-card bg-light-yellow p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-dark-text mb-3">Salario Mínimo y Beneficios</h3>
+                    <p class="text-gray-700 mb-4">Guía completa sobre remuneraciones y beneficios laborales.</p>
+                    <button class="bg-primary text-dark-text px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                        Leer Más
+                    </button>
+                </div>
+                
+                <div class="resource-card bg-light-yellow p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-dark-text mb-3">Teletrabajo y Conciliación</h3>
+                    <p class="text-gray-700 mb-4">Normativas y buenas prácticas para el trabajo flexible.</p>
+                    <button class="bg-primary text-dark-text px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                        Leer Más
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-8 rounded-xl">
+                <h3 class="text-2xl font-bold text-dark-text mb-6">Videos de Abogados Laborales</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="video-card bg-white p-4 rounded-lg shadow-md">
+                        <img src="https://placehold.co/400x225/FFD700/333333?text=Video+Legal" alt="Video Legal" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h4 class="font-bold text-dark-text mb-2">Contratos Temporales vs Fijos</h4>
+                            <p class="text-gray-600 text-sm">Abogado Laboral Experto - 12 min</p>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card bg-white p-4 rounded-lg shadow-md">
+                        <img src="https://placehold.co/400x225/FFD700/333333?text=Video+Legal" alt="Video Legal" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h4 class="font-bold text-dark-text mb-2">Derechos del Trabajador Remoto</h4>
+                            <p class="text-gray-600 text-sm">Especialista en Derecho Laboral - 15 min</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training & Orientation Section -->
+    <section id="formacion" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark-text mb-12">Formación y Orientación Laboral</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-dark-text mb-6">Cursos y Formación</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-dark-text">Habilidades Blandas para el Éxito</h4>
+                            <p class="text-gray-600 text-sm">Curso online de 4 semanas</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-dark-text">Gestión del Tiempo y Productividad</h4>
+                            <p class="text-gray-600 text-sm">Curso intensivo de 2 semanas</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-dark-text">Negociación de Salarios</h4>
+                            <p class="text-gray-600 text-sm">Workshop virtual</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold text-dark-text mb-6">Orientación Laboral</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h4 class="font-bold text-dark-text mb-4">Servicio Personalizado</h4>
+                        <p class="text-gray-700 mb-4">Asesoramiento individualizado para tu búsqueda de empleo o cambio de carrera.</p>
+                        <button class="bg-primary text-dark-text px-6 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                            Solicitar Asesoría
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="py-16 bg-primary">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-dark-text mb-6">Cobertura Nacional e Internacional</h2>
+            <p class="text-xl text-dark-text mb-8 max-w-3xl mx-auto">
+                Accede a oportunidades laborales en toda España y en más de 20 países europeos
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="bg-white p-4 rounded-lg">
+                    <i class="fas fa-globe-europe text-2xl text-primary mb-2"></i>
+                    <p class="font-semibold text-dark-text">Europa</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                    <i class="fas fa-globe-americas text-2xl text-primary mb-2"></i>
+                    <p class="font-semibold text-dark-text">América</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                    <i class="fas fa-globe-asia text-2xl text-primary mb-2"></i>
+                    <p class="font-semibold text-dark-text">Asia</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                    <i class="fas fa-globe-africa text-2xl text-primary mb-2"></i>
+                    <p class="font-semibold text-dark-text">África</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-dark-text text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-briefcase text-2xl text-primary"></i>
+                        <h3 class="text-xl font-bold text-primary">Job369</h3>
+                    </div>
+                    <p class="text-gray-300">La plataforma líder en conexión de talento y oportunidades laborales.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-primary mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#ofertas" class="text-gray-300 hover:text-primary transition">Ofertas de Trabajo</a></li>
+                        <li><a href="#demandas" class="text-gray-300 hover:text-primary transition">Demandas de Talento</a></li>
+                        <li><a href="#recursos" class="text-gray-300 hover:text-primary transition">Recursos</a></li>
+                        <li><a href="#formacion" class="text-gray-300 hover:text-primary transition">Formación</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-primary mb-4">Redes Sociales</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon text-2xl text-gray-300 hover:text-primary transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon text-2xl text-gray-300 hover:text-primary transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon text-2xl text-gray-300 hover:text-primary transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon text-2xl text-gray-300 hover:text-primary transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-primary mb-4">Contacto</h4>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-envelope mr-2"></i> info@job369.com</p>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-phone mr-2"></i> +34 912 345 678</p>
+                    <p class="text-gray-300"><i class="fas fa-map-marker-alt mr-2"></i> Madrid, España</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 Job369. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
